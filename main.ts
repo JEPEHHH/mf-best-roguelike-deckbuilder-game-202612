@@ -47,7 +47,7 @@ const GENERATED_NAME = /\\.min\\.(?:js|mjs|css)$/i;
 /** A source file's extension. */
 const SOURCE_NAME = new RegExp(`\\.(?:${SOURCE_EXTENSIONS.join('|')})$`, 'i');
 /** A JS module the import walk follows. */
-const MODULE_NAME = /\\.(?:js|mjs)$/i;
+const MODULE_NAME = new RegExp('\\.(?:js|mjs)$', 'i');
 
 /** What a file under game/ is to the dossier: a source it shows, a vendored file or an asset it only counts. */
 type GameFileClass = 'source' | 'vendored' | 'asset';
@@ -242,16 +242,16 @@ function parseAttrs(body: string): Map<string, string> {
   const out = new Map<string, string>();
   let i = 0;
   while (i < body.length) {
-    while (i < body.length && /[\\s/]/.test(body[i]!)) i++;
+    while (i < body.length && /[ \t\n\r\/]/.test(body[i]!)) i++;
     if (i >= body.length) break;
     const start = i;
-    while (i < body.length && !/[\\s=/>]/.test(body[i]!)) i++;
+    while (i < body.length && !/[ \t\n\r=/>]/.test(body[i]!)) i++;
     const name = body.slice(start, i).toLowerCase();
-    while (i < body.length && /\\s/.test(body[i]!)) i++;
+    while (i < body.length && /[ \t\n\r]/.test(body[i]!)) i++;
     let value = '';
     if (body[i] === '=') {
       i++;
-      while (i < body.length && /\\s/.test(body[i]!)) i++;
+      while (i < body.length && /[ \t\n\r]/.test(body[i]!)) i++;
       const quote = body[i];
       if (quote === '"' || quote === "'") {
         const end = body.indexOf(quote, i + 1);
@@ -259,7 +259,7 @@ function parseAttrs(body: string): Map<string, string> {
         i = end < 0 ? body.length : end + 1;
       } else {
         const s = i;
-        while (i < body.length && !/[\\s>]/.test(body[i]!)) i++;
+        while (i < body.length && !/[ \t\n\r>]/.test(body[i]!)) i++;
         value = body.slice(s, i);
       }
     }
@@ -651,13 +651,13 @@ function buildDossier(dir: string, caps: DossierCaps): Uint8Array {
 function extractImports(source: string): string[] {
   const imports: string[] = [];
   // match: import ... from '...' or export ... from '...'
-  const regex = /(?:import|export)\\s+(?:(?:\\{[^}]*\\}|\\*[^;]*|[^;]*?)\\s+from\\s+)?['"]([^'"]+)['"]/g;
+  const regex = /(?:import|export)\s+(?:(?:\{[^}]*\}|\*[^;]*|[^;]*?)\s+from\s+)?['"]([^'"]+)['"]/g;
   let m: RegExpExecArray | null;
   while ((m = regex.exec(source)) !== null) {
     imports.push(m[1]!);
   }
   // also match bare import '...' (side-effect imports)
-  const bareRegex = /import\\s+['"]([^'"]+)['"]/g;
+  const bareRegex = /import\s+['"]([^'"]+)['"]/g;
   while ((m = bareRegex.exec(source)) !== null) {
     if (!imports.includes(m[1]!)) imports.push(m[1]!);
   }
