@@ -2,6 +2,7 @@
 // fresh world for a fixed number of steps, steered by a simple autopilot (look ahead each way the
 // paddle could move, keep clear of blocks, chase the lowest coin when that is safe), so the frame
 // is what a short game really looks like and the same seed always gives the same frame.
+
 import { FIELD, PLAYER, STEP } from './config.js';
 import { EVENT_OVER, KIND_BLOCK } from './world.js';
 import { SCREEN_OVER, SCREEN_PLAY, SCREEN_TITLE } from './render.js';

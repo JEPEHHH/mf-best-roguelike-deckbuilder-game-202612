@@ -2,6 +2,7 @@
 // is scaled to fit the window and centred, the margin filled with the backdrop colour. Flat
 // rectangles and circles, canvas text for the HUD and the panels. Text that holds a number is
 // rebuilt only when the number changes, so a frame allocates nothing.
+
 import { FIELD, FONT, LIVES, PALETTE } from './config.js';
 import { KIND_COIN } from './world.js';
 

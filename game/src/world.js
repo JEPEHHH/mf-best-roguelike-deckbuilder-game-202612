@@ -2,6 +2,7 @@
 // pool of falling blocks and coins, spawning, collisions, score, lives and level. step() advances
 // one fixed step and returns what happened as bit flags, so the caller can react without the
 // world knowing about screens or sound. Nothing here allocates after createWorld returns.
+
 import { BLOCK, COIN, FIELD, LEVEL, LIVES, PLAYER, POOL_SIZE } from './config.js';
 
 export const KIND_BLOCK = 0;
